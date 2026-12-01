@@ -279,7 +279,7 @@
   var UPPGIFTER = [
     /* Nivå 1 – vad gör metoden? */
     { niva: 1, scen: 'dna_prov', fraga: 'Vad gör man med ett DNA-prov?',
-      ratt: 'Jämför arvsanlag mellan personer', fel: ['Mäter blodtrycket', 'Bort en förkylning'],
+      ratt: 'Jämför arvsanlag mellan personer', fel: ['Mäter blodtrycket', 'Botar en förkylning'],
       forkl: 'I ett DNA-prov läser man av arvsanlagen. Proverna kan sedan jämföras, till exempel i en brottsutredning eller ett faderskapstest.' },
     { niva: 1, scen: 'gensax', fraga: 'Vad gör en gensax, till exempel CRISPR?',
       ratt: 'Klipper DNA på en bestämd plats', fel: ['Klipper bort en hel cell', 'Sätter ihop två djur'],
