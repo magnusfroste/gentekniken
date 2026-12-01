@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Gentekniken">
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="#1F7A5A"/>
+  <path d="M186 78 C 344 168, 168 344, 326 434" fill="none" stroke="#FBF7EF" stroke-width="56" stroke-linecap="round"/>
+  <path d="M326 78 C 168 168, 344 344, 186 434" fill="none" stroke="#FBF7EF" stroke-width="56" stroke-linecap="round"/>
+  <line x1="196" y1="128" x2="316" y2="128" stroke="#E8B94A" stroke-width="34" stroke-linecap="round"/>
+  <line x1="196" y1="384" x2="316" y2="384" stroke="#E8B94A" stroke-width="34" stroke-linecap="round"/>
+</svg>

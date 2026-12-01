@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Gentekniken – genteknik, biologi åk 7–9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Gentekniken i biologi åk 7–9: titta på en bild och tryck på rätt svar. Vad gentekniska metoder gör, vilka möjligheter och risker de har och vilka etiska frågor de väcker. Frågan skrivs och läses upp.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Gentekniken</h1>
+    <p class="starttext">Genteknik. En bild visas och du trycker på det som stämmer. Nivå 1: vad en genteknisk metod gör. Nivå 2: vilka möjligheter och risker metoden har. Nivå 3: vilka etiska frågor gentekniken väcker. Rätt svar ger en stjärna, och fel kostar inget: du försöker igen.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 7–9, biologi. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, biologi åk 7–9:</strong> ”Några gentekniska metoder samt möjligheter, risker och etiska frågor kopplade till genteknik.” (BI.7-9.1.2)</p>
+      <p>Appen tränar genteknik i tre nivåer. Nivå 1: vad metoden gör – ett DNA-prov jämför arvsanlag, en gensax (till exempel CRISPR) klipper DNA på en bestämd plats, en GMO har fått en gen från en annan art, en klon har samma arvsmassa, och bakterier kan tillverka insulin efter att ha fått genen. Nivå 2: möjligheter och risker – behandla en sjukdom som beror på en gen, gyllene ris som bildar A-vitamin, Bt-majs som stöter bort skadeinsekter, men också att gener kan spridas med pollen till vilda växter och att ett gentest kan missförstås och skapa oro. Nivå 3: etiska frågor – vad man gör med svaret från ett fostertest, vem som får se din arvsmassa, var gränsen ska gå för ändringar som ärvs vidare, varför GMO debatteras och varför ett gentest av ett barn är känsligt.</p>
+      <p>Varje scen ritas i kod och frågan skrivs och läses upp, så appen fungerar med ljudet avstängt. Ett fel kostar ingen stjärna; efter ett fel kommer en uppmaning att titta igen, efter två pulserar rätt kort. Kunskapskrav: Skolverket, Lgr22. Fakta: Nationellt resurscentrum för biologi och bioteknik (Bioresurs), Gentekniknämnden och läroböcker i biologi åk 7–9. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <div id="scen" aria-hidden="false"></div>
+  <p id="fragText">Titta på bilden och välj det som stämmer.</p>
+  <div id="kort"></div>
+  <p id="svarText" aria-live="polite"></p>
+  <div id="nastarad"><button id="nasta" type="button" hidden>Nästa</button></div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button">Nivå 2</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
