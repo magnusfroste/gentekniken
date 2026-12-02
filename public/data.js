@@ -41,14 +41,24 @@
     return '<rect x="' + (x - 6 * s) + '" y="' + (y - 210 * s) + '" width="' + (12 * s) + '" height="' + (210 * s) + '" fill="#4E8C4A"/>' +
       '<path d="M' + x + ' ' + (y - 150 * s) + ' q' + (-70 * s) + ' ' + (-24 * s) + ' ' + (-96 * s) + ' ' + (-86 * s) + '" fill="none" stroke="#5CA057" stroke-width="' + (20 * s) + '" stroke-linecap="round"/>' +
       '<path d="M' + x + ' ' + (y - 118 * s) + ' q' + (70 * s) + ' ' + (-24 * s) + ' ' + (96 * s) + ' ' + (-86 * s) + '" fill="none" stroke="#5CA057" stroke-width="' + (20 * s) + '" stroke-linecap="round"/>' +
-      '<ellipse cx="' + x + '" cy="' + (y - 96 * s) + '" rx="' + (17 * s) + '" ry="' + (44 * s) + '" fill="' + (cob || '#E8B94A') + '"/>';
+      '<ellipse cx="' + x + '" cy="' + (y - 96 * s) + '" rx="' + (17 * s) + '" ry="' + (44 * s) + '" fill="' + (cob || '#E8B94A') + '"/>' +
+      /* kernels, the husk around the cob and the tassel on top */
+      '<path d="M' + (x - 14 * s) + ' ' + (y - 118 * s) + ' h' + (28 * s) + ' M' + (x - 16 * s) + ' ' + (y - 104 * s) + ' h' + (32 * s) + ' M' + (x - 16 * s) + ' ' + (y - 90 * s) + ' h' + (32 * s) + ' M' + (x - 14 * s) + ' ' + (y - 76 * s) + ' h' + (28 * s) + ' M' + x + ' ' + (y - 136 * s) + ' v' + (80 * s) + '" stroke="#C9952E" stroke-width="' + (2.5 * s) + '"/>' +
+      '<path d="M' + x + ' ' + (y - 48 * s) + ' q' + (-30 * s) + ' ' + (-30 * s) + ' ' + (-22 * s) + ' ' + (-84 * s) + ' q' + (6 * s) + ' ' + (40 * s) + ' ' + (22 * s) + ' ' + (84 * s) + ' z M' + x + ' ' + (y - 48 * s) + ' q' + (30 * s) + ' ' + (-30 * s) + ' ' + (22 * s) + ' ' + (-84 * s) + ' q' + (-6 * s) + ' ' + (40 * s) + ' ' + (-22 * s) + ' ' + (84 * s) + ' z" fill="#7FB86A"/>' +
+      '<path d="M' + x + ' ' + (y - 210 * s) + ' l' + (-16 * s) + ' ' + (-30 * s) + ' M' + x + ' ' + (y - 210 * s) + ' v' + (-34 * s) + ' M' + x + ' ' + (y - 210 * s) + ' l' + (16 * s) + ' ' + (-30 * s) + '" stroke="#C9A24A" stroke-width="' + (5 * s) + '" stroke-linecap="round"/>';
   }
 
   function far(x, y, s, c) {
     s = s || 1; c = c || '#EFE6D6';
-    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (74 * s) + '" ry="' + (50 * s) + '" fill="' + c + '"/>' +
-      '<circle cx="' + (x + 66 * s) + '" cy="' + (y - 32 * s) + '" r="' + (30 * s) + '" fill="' + c + '"/>' +
-      '<circle cx="' + (x + 76 * s) + '" cy="' + (y - 42 * s) + '" r="' + (6 * s) + '" fill="#3A322A"/>' +
+    var ull = '';
+    for (var i = 0; i < 7; i++) {
+      var a = Math.PI * (1.05 + i * 0.15);
+      ull += '<circle cx="' + (x + Math.cos(a) * 66 * s) + '" cy="' + (y + Math.sin(a) * 44 * s) + '" r="' + (18 * s) + '" fill="' + c + '"/>';
+    }
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (74 * s) + '" ry="' + (50 * s) + '" fill="' + c + '"/>' + ull +
+      '<ellipse cx="' + (x + 74 * s) + '" cy="' + (y - 30 * s) + '" rx="' + (22 * s) + '" ry="' + (28 * s) + '" fill="#5C5048"/>' +
+      '<ellipse cx="' + (x + 54 * s) + '" cy="' + (y - 50 * s) + '" rx="' + (14 * s) + '" ry="' + (7 * s) + '" fill="#5C5048" transform="rotate(-25 ' + (x + 54 * s) + ' ' + (y - 50 * s) + ')"/>' +
+      '<circle cx="' + (x + 82 * s) + '" cy="' + (y - 38 * s) + '" r="' + (5 * s) + '" fill="#fff"/>' +
       '<rect x="' + (x - 48 * s) + '" y="' + (y + 42 * s) + '" width="' + (13 * s) + '" height="' + (34 * s) + '" fill="#3A322A"/>' +
       '<rect x="' + (x + 32 * s) + '" y="' + (y + 42 * s) + '" width="' + (13 * s) + '" height="' + (34 * s) + '" fill="#3A322A"/>';
   }
@@ -114,7 +124,8 @@
   function insekt(x, y, s) {
     s = s || 1;
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
-      '<ellipse cx="0" cy="0" rx="28" ry="19" fill="#8A5A33"/>' +
+      '<path d="M-12 10 l-8 16 M2 12 l0 18 M16 10 l8 16 M-12 -10 l-8 -14 M16 -10 l8 -14" stroke="#5C3A20" stroke-width="4" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="0" rx="28" ry="19" fill="#8A5A33"/><path d="M-4 -18 v36" stroke="#5C3A20" stroke-width="3"/>' +
       '<circle cx="-26" cy="-6" r="13" fill="#5C3A20"/>' +
       '<line x1="-32" y1="-16" x2="-48" y2="-32" stroke="#5C3A20" stroke-width="5" stroke-linecap="round"/>' +
       '<line x1="-22" y1="-18" x2="-30" y2="-38" stroke="#5C3A20" stroke-width="5" stroke-linecap="round"/></g>';
@@ -240,7 +251,10 @@
     etik_foster: function () {
       var s = bak('#F7F1EC');
       s += person(360, 460, 1.4, '#5E86AC');
-      s += '<ellipse cx="360" cy="330" rx="72" ry="86" fill="#8FB4D9"/>';
+      s += '<ellipse cx="404" cy="392" rx="50" ry="54" fill="#5E86AC"/>';
+      s += '<ellipse cx="410" cy="392" rx="34" ry="38" fill="#F3E2D3"/>';
+      s += '<circle cx="402" cy="374" r="12" fill="#E2B497"/>';
+      s += '<path d="M412 382 q22 12 6 34 q-16 8 -22 -6" fill="#E2B497"/>';
       s += fraga(720, 250, 96, '#B45309');
       return s;
     },
