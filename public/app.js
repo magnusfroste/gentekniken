@@ -185,7 +185,9 @@ function init() {
     if (document.hidden || S.klar || S.lage !== 'spel') return;
     if (S.puls) return;
     if (performance.now() - S.last < 9000) return;
-    S.puls = S.kort.find((x) => x.ratt).id;
+    const ratt = (S.kort || []).find((x) => x.ratt);
+    if (!ratt) return; /* still on the start screen */
+    S.puls = ratt.id;
     ritaKort(); window.skolappar?.event('hint');
     S.last = performance.now();
   }, 1000);
